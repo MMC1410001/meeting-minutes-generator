@@ -1,0 +1,20 @@
+services:
+  fastapi-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: minutes-api
+    ports:
+      - "8015:8015"
+    volumes:
+      - .:/app
+    networks:
+      - default
+    restart: unless-stopped
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
